@@ -350,7 +350,7 @@ function WhatsAppSimulator() {
               )}
             </p>
             <Link
-              to="/dashboard"
+              to="/whatsapp"
               className="mt-3 inline-flex rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground hover:opacity-90"
             >
               {tr(

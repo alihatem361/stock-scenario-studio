@@ -19,6 +19,7 @@ import { SimulatorPage } from '@/pages/SimulatorPage'
 import { StockDetailPage } from '@/pages/StockDetailPage'
 import { StocksPage } from '@/pages/StocksPage'
 import { StrategyPage } from '@/pages/StrategyPage'
+import { WhatsAppPage } from '@/pages/WhatsAppPage'
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -39,6 +40,7 @@ export function App() {
         <ScrollToTop />
         <Routes>
           <Route path="/" element={<HomePage />} />
+          <Route path="/whatsapp" element={<WhatsAppPage />} />
           <Route path="/calm" element={<CalmPage />} />
           <Route
             path="/dashboard"
