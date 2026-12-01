@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="preload" as="image" href="/stockscene-mark.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap"
+    />
+    <title>Stockscene — وكيلك الاستثماري للبورصة المصرية | Your AI Investment Agent for the EGX</title>
+    <meta
+      name="description"
+      content="An AI investment agent for the Egyptian Stock Exchange: morning briefings, proactive alerts, and FX and debt sensitivity analysis."
+    />
+    <script>
+      try {
+        var t = localStorage.getItem('stockscene_theme') || localStorage.getItem('stockscene-theme');
+        document.documentElement.classList.toggle('dark', t !== 'light');
+        document.documentElement.style.colorScheme = t === 'light' ? 'light' : 'dark';
+        if (localStorage.getItem('stockscene-lang') === 'ar') {
+          var h = document.documentElement;
+          h.lang = 'ar';
+          h.dir = 'rtl';
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

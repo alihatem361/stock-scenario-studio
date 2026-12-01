@@ -1,0 +1,152 @@
+import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { Search, Star } from 'lucide-react'
+import {
+  Button,
+  ChangeBadge,
+  Input,
+  PageHeader,
+  SectionCard,
+  useWatchlist,
+} from '@/components/ui/Primitives'
+import { COMPANIES, SECTOR_SUMMARIES, type TrendDirection } from '@/data/market'
+import { useThemeLang } from '@/lib/theme-lang'
+
+export function StocksPage() {
+  const { lang, tr } = useThemeLang()
+  const navigate = useNavigate()
+  const { has, toggle } = useWatchlist()
+  const [query, setQuery] = useState('')
+  const [sector, setSector] = useState('All')
+
+  const q = query.trim().toLowerCase()
+  const filtered = COMPANIES.filter(
+    (c) =>
+      (sector === 'All' || c.sector === sector) &&
+      (!q ||
+        `${c.name} ${c.nameAr} ${c.ticker} ${c.sector} ${c.sectorAr}`.toLowerCase().includes(q))
+  )
+
+  const trendLabel = (t: TrendDirection) =>
+    lang === 'ar' ? (t === 'Bullish' ? 'صاعد' : t === 'Bearish' ? 'هابط' : 'محايد') : t
+
+  return (
+    <>
+      <PageHeader
+        eyebrow={tr('24-COMPANY SAMPLE UNIVERSE', 'نطاق توضيحي — ٢٤ شركة')}
+        title={tr('Company universe', 'دليل الشركات')}
+        description={tr(
+          'Explore globally and regionally listed companies through normalized fundamental and technical indicators.',
+          'استكشف الشركات العالمية والإقليمية عبر المؤشرات الأساسية والفنية الموحدة.'
+        )}
+      />
+
+      <div className="mb-4 flex flex-col gap-3 md:flex-row">
+        <div className="relative flex-1">
+          <Search className="absolute start-3 top-2.5 size-4 text-muted-foreground" />
+          <Input
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder={tr('Search by company, ticker or sector', 'ابحث بالاسم أو الرمز أو القطاع')}
+            className="ps-9"
+          />
+        </div>
+        <div className="flex gap-2 overflow-x-auto pb-1">
+          {[
+            { name: 'All', label: tr('All sectors', 'كل القطاعات') },
+            ...SECTOR_SUMMARIES.map((s) => ({
+              name: s.name,
+              label: lang === 'ar' ? s.nameAr : s.name,
+            })),
+          ].map((item) => (
+            <Button
+              key={item.name}
+              size="sm"
+              className="whitespace-nowrap"
+              variant={sector === item.name ? 'default' : 'outline'}
+              onClick={() => setSector(item.name)}
+            >
+              {item.label}
+            </Button>
+          ))}
+        </div>
+      </div>
+
+      <SectionCard
+        title={`${filtered.length} ${tr('companies', 'شركة')}`}
+        subtitle={tr(
+          'Sample market coverage — illustrative sample dataset',
+          'تغطية سوق توضيحية — بيانات توضيحية'
+        )}
+      >
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[760px] text-sm">
+            <thead className="border-b border-border bg-secondary/40 text-[10px] uppercase text-muted-foreground">
+              <tr>
+                <th className="px-4 py-3 text-start">{tr('Company', 'الشركة')}</th>
+                {[
+                  tr('Price', 'السعر'),
+                  tr('Day', 'اليوم'),
+                  tr('Market cap', 'القيمة السوقية'),
+                  tr('P/E', 'مكرر الربحية'),
+                  tr('ROE', 'العائد على حقوق الملكية'),
+                  tr('Trend', 'الاتجاه'),
+                  tr('Match', 'التوافق'),
+                ].map((col) => (
+                  <th key={col} className="px-4 py-3 text-end">
+                    {col}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {filtered.map((c) => (
+                <tr
+                  key={c.ticker}
+                  onClick={() => navigate(`/stocks/${c.ticker}`)}
+                  className="cursor-pointer border-b border-border hover:bg-secondary/50"
+                >
+                  <td className="px-4 py-3">
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        aria-label={tr('Toggle watchlist', 'تبديل المتابعة')}
+                        onClick={(e) => {
+                          e.stopPropagation()
+                          toggle(c.ticker)
+                        }}
+                        className="text-muted-foreground hover:text-primary"
+                      >
+                        <Star
+                          className={`size-4 ${has(c.ticker) ? 'fill-primary text-primary' : ''}`}
+                        />
+                      </button>
+                      <div>
+                        <div className="font-medium">{lang === 'ar' ? c.nameAr : c.name}</div>
+                        <div className="text-xs text-muted-foreground">
+                          <span className="font-mono">{c.ticker}</span> ·{' '}
+                          {lang === 'ar' ? c.sectorAr : c.sector}
+                        </div>
+                      </div>
+                    </div>
+                  </td>
+                  <td className="px-4 text-end font-mono">{c.price.toFixed(2)}</td>
+                  <td className="px-4 text-end">
+                    <ChangeBadge value={c.change} />
+                  </td>
+                  <td className="px-4 text-end font-mono" dir="ltr">
+                    EGP {c.marketCap}B
+                  </td>
+                  <td className="px-4 text-end font-mono">{c.pe}x</td>
+                  <td className="px-4 text-end font-mono">{c.roe}%</td>
+                  <td className="px-4 text-end">{trendLabel(c.trend)}</td>
+                  <td className="px-4 text-end font-mono text-ai">{c.match}%</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </SectionCard>
+    </>
+  )
+}

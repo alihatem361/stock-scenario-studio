@@ -1,0 +1,355 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: "Geist", "Noto Sans Arabic", system-ui, -apple-system, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-positive: var(--positive);
+  --color-negative: var(--negative);
+  --color-ai: var(--ai);
+  --color-warning: var(--warning);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --radius: 0.6rem;
+  --background: #f8f6f0;
+  --foreground: #0b1728;
+  --card: #ffffff;
+  --card-foreground: #0b1728;
+  --popover: #ffffff;
+  --popover-foreground: #0b1728;
+  --primary: #0b1728;
+  --primary-foreground: #ffffff;
+  --secondary: #efe9dc;
+  --secondary-foreground: #0b1728;
+  --muted: #efe9dc;
+  --muted-foreground: #475569;
+  --accent: #ede6d6;
+  --accent-foreground: #0b1728;
+  --destructive: #be123c;
+  --destructive-foreground: #ffffff;
+  --border: #1c273c1f;
+  --input: #1c273c1f;
+  --ring: #b8902a;
+  --positive: #046c4e;
+  --negative: #be123c;
+  --ai: #8a6a12;
+  --warning: #92400e;
+  --chart-1: #046c4e;
+  --chart-2: #0b1728;
+  --chart-3: #1f5fa8;
+  --chart-4: #b45309;
+  --chart-5: #be123c;
+  --sidebar: #f8f6f0;
+  --sidebar-foreground: #0b1728;
+  --sidebar-primary: #0b1728;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #ede6d6;
+  --sidebar-accent-foreground: #0b1f3a;
+  --sidebar-border: #1c273c1f;
+  --sidebar-ring: #b8902a;
+  --agent-from: #0b1728;
+  --agent-to: #1e293b;
+  --primary-hover: #1e293b;
+  --page-from: #f8f6f0;
+  --page-to: #f5f2eb;
+  --body-text: #334155;
+  --heading-text: #0b1728;
+}
+
+.dark {
+  --radius: 0.6rem;
+  --background: #0b1120;
+  --foreground: #f5f1e6;
+  --card: #111c33;
+  --card-foreground: #f5f1e6;
+  --popover: #111c33;
+  --popover-foreground: #f5f1e6;
+  --primary: #d4af37;
+  --primary-foreground: #0b1120;
+  --secondary: #141f3d;
+  --secondary-foreground: #ede6d3;
+  --muted: #141f3d;
+  --muted-foreground: #94a3b8;
+  --accent: #17244a;
+  --accent-foreground: #f5f1e6;
+  --destructive: #f43f5e;
+  --destructive-foreground: #ffffff;
+  --border: #d9b46e26;
+  --input: #d9b46e26;
+  --ring: #d4af37;
+  --positive: #10b981;
+  --negative: #fb5774;
+  --ai: #e9c96e;
+  --warning: #f59e0b;
+  --chart-1: #10b981;
+  --chart-2: #d4af37;
+  --chart-3: #7c9cff;
+  --chart-4: #f59e0b;
+  --chart-5: #fb5774;
+  --sidebar: #0b1120;
+  --sidebar-foreground: #ede6d3;
+  --sidebar-primary: #d4af37;
+  --sidebar-primary-foreground: #0b1120;
+  --sidebar-accent: #17244a;
+  --sidebar-accent-foreground: #f5f1e6;
+  --sidebar-border: #d9b46e26;
+  --sidebar-ring: #d4af37;
+  --agent-from: #d4af37;
+  --agent-to: #e5b869;
+  --primary-hover: #f3c77c;
+  --page-from: #0b1120;
+  --page-to: #080d1a;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    background: var(--color-background);
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+    transition: background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s;
+  }
+
+  body {
+    background: var(--color-background);
+    background-image: linear-gradient(180deg, var(--page-from), var(--page-to));
+    background-attachment: fixed;
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    letter-spacing: 0;
+    font-feature-settings: "tnum" 1;
+    margin: 0;
+    overflow-x: hidden;
+  }
+
+  html:not(.dark) body {
+    color: var(--body-text);
+  }
+
+  html:not(.dark) :where(h1, h2, h3, h4, h5, h6, strong, b) {
+    color: var(--heading-text);
+  }
+
+  button,
+  a {
+    letter-spacing: 0;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--primary) 35%, transparent);
+  }
+
+  [dir="rtl"] .font-mono {
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+
+  [dir="rtl"] body {
+    font-family: "Noto Sans Arabic", "Geist", system-ui, sans-serif;
+  }
+}
+
+body,
+header,
+.bg-card,
+.bg-background {
+  transition: background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s, color 0.2s;
+}
+
+@keyframes goldPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 #d4af3759;
+  }
+  50% {
+    box-shadow: 0 0 12px 2px #d4af3733;
+  }
+}
+
+@keyframes priceFlashGreen {
+  0% {
+    background-color: #10b9814d;
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+@keyframes priceFlashRed {
+  0% {
+    background-color: #f43f5e4d;
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+@keyframes slideUpFade {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes tickerMarquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.agent-gradient {
+  position: relative;
+  overflow: hidden;
+  background-image: linear-gradient(135deg, var(--agent-from), var(--agent-to));
+  color: var(--primary-foreground) !important;
+  transition: transform 0.1s, filter 0.2s;
+}
+
+.agent-gradient:active {
+  transform: scale(0.98);
+}
+
+.agent-gradient::after {
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, #ffffff33 50%, transparent 65%);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  position: absolute;
+  inset: 0;
+  transform: translateX(-120%);
+}
+
+.agent-gradient:hover::after {
+  transform: translateX(120%);
+}
+
+.btn-shine {
+  background-size: 200% 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shine::after {
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, #ffffff38 50%, transparent 65%);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  position: absolute;
+  inset: 0;
+  transform: translateX(-120%);
+}
+
+.btn-shine:hover::after {
+  transform: translateX(120%);
+}
+
+.lift {
+  transition: transform 0.2s ease-out, border-color 0.2s, box-shadow 0.2s;
+}
+
+.lift:hover {
+  border-color: color-mix(in srgb, var(--primary) 45%, var(--border));
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px -12px color-mix(in srgb, var(--primary) 28%, transparent);
+}
+
+.glass {
+  background-color: color-mix(in srgb, var(--card) 72%, transparent);
+  border: 1px solid color-mix(in srgb, var(--border) 85%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.market-grid {
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.animate-ticker {
+  width: max-content;
+  animation: 45s linear infinite tickerMarquee;
+  display: flex;
+}
+
+.animate-ticker:hover {
+  animation-play-state: paused;
+}
+
+.animate-gold-pulse {
+  animation: 2.4s ease-in-out infinite goldPulse;
+}
+
+.animate-slide-up {
+  animation: 0.3s cubic-bezier(0.16, 1, 0.3, 1) both slideUpFade;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ticker {
+    width: auto;
+    animation: none;
+  }
+  .ticker-dup,
+  .btn-shine::after,
+  .agent-gradient::after {
+    display: none;
+  }
+  .lift:hover {
+    transform: none;
+  }
+}
