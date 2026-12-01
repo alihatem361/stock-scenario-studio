@@ -389,7 +389,7 @@ function BrandLogo() {
   return (
     <Link to="/" data-tour="home" className="flex items-center gap-2.5" aria-label="Stockscene">
       <img
-        src="/stockscene-mark.png"
+        src={`${import.meta.env.BASE_URL}stockscene-mark.png`}
         width={32}
         height={32}
         alt=""
