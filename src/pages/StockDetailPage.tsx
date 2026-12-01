@@ -13,7 +13,23 @@ import {
   XAxis,
   YAxis,
 } from 'recharts'
-import { ArrowLeft, Bot, Building2, FileText, Globe, Shield, Star, TrendingUp } from 'lucide-react'
+import {
+  AlertTriangle,
+  ArrowLeft,
+  Bot,
+  Briefcase,
+  Building2,
+  Calendar,
+  CheckCircle2,
+  FileText,
+  Globe,
+  Mail,
+  MapPin,
+  Shield,
+  Star,
+  TrendingUp,
+  UserCheck,
+} from 'lucide-react'
 import { NewsFeedSection } from '@/components/NewsCard'
 import {
   Button,
@@ -30,6 +46,7 @@ import {
   STATEMENT_UNIT,
   type PriceRangeKey,
 } from '@/data/company-intel'
+import { getDetailedProfile } from '@/data/company-profiles'
 import { getMacroProfile } from '@/data/macro-profile'
 import { COMPANIES } from '@/data/market'
 import { getNewsForTicker } from '@/data/news'
@@ -38,7 +55,7 @@ import { useThemeLang } from '@/lib/theme-lang'
 
 const RANGES: PriceRangeKey[] = ['1D', '1W', '1M', '3M', '6M', '1Y', '3Y', '5Y']
 
-type TabId = 'overview' | 'financials' | 'technicals' | 'dividends' | 'disclosures' | 'peers'
+type TabId = 'profile' | 'overview' | 'financials' | 'technicals' | 'dividends' | 'disclosures' | 'peers'
 
 export function StockDetailPage() {
   const { ticker = 'COMI' } = useParams()
@@ -48,10 +65,11 @@ export function StockDetailPage() {
   const { has, toggle } = useWatchlist()
 
   const intel = useMemo(() => getCompanyIntel(ticker), [ticker])
+  const detailedProfile = useMemo(() => getDetailedProfile(ticker), [ticker])
   const tech = useMemo(() => getTechnicals(ticker), [ticker])
   const macro = useMemo(() => getMacroProfile(ticker), [ticker])
 
-  const [tab, setTab] = useState<TabId>('overview')
+  const [tab, setTab] = useState<TabId>('profile')
   const [range, setRange] = useState<PriceRangeKey>('1Y')
   const [periodMode, setPeriodMode] = useState<'annual' | 'quarterly'>('annual')
 
@@ -61,12 +79,12 @@ export function StockDetailPage() {
         <h1 className="text-2xl font-semibold">{tr('Company not found', 'الشركة غير موجودة')}</h1>
         <p className="mt-2 text-sm text-muted-foreground">
           {tr(
-            `Ticker "${ticker.toUpperCase()}" is not in the 24-company sample universe.`,
-            `الرمز "${ticker.toUpperCase()}" غير موجود في النطاق التوضيحي المكوّن من 24 شركة.`
+            `Ticker "${ticker.toUpperCase()}" is not in the 13 selected EGX stocks list.`,
+            `الرمز "${ticker.toUpperCase()}" غير موجود في قائمة الـ 13 شركة المختارة في البورصة المصرية.`
           )}
         </p>
         <Link to="/stocks" className="mt-5 inline-block text-sm text-primary hover:underline">
-          {tr('Back to company universe', 'العودة إلى دليل الشركات')}
+          {tr('Back to EGX stocks', 'العودة إلى قائمة الأسهم')}
         </Link>
       </div>
     )
@@ -92,7 +110,8 @@ export function StockDetailPage() {
   }))
 
   const tabs: { id: TabId; label: string }[] = [
-    { id: 'overview', label: tr('Overview', 'نظرة عامة') },
+    { id: 'profile', label: tr('Company Profile', 'الملف التعريفي') },
+    { id: 'overview', label: tr('Overview & Chart', 'نظرة عامة والشارت') },
     { id: 'financials', label: tr('Financials', 'القوائم المالية') },
     { id: 'technicals', label: tr('Technicals', 'التحليل الفني') },
     { id: 'dividends', label: tr('Dividends & Ownership', 'التوزيعات والملكية') },
@@ -236,6 +255,154 @@ export function StockDetailPage() {
           </button>
         ))}
       </div>
+
+      {tab === 'profile' && detailedProfile && (
+        <div className="space-y-6">
+          <div className="grid gap-6 lg:grid-cols-[1.5fr_1fr]">
+            <SectionCard
+              title={tr('Executive Company Profile', 'الملف التعريفي التنفيذي للشركة')}
+              subtitle={`${company.ticker} · ${isAr ? company.sectorAr : company.sector}`}
+            >
+              <div className="space-y-5 p-5">
+                <p className="text-sm leading-7 text-foreground/90">
+                  {isAr ? detailedProfile.overviewAr : detailedProfile.overviewEn}
+                </p>
+
+                <div className="rounded-lg border border-primary/25 bg-primary/5 p-4">
+                  <div className="mb-1 flex items-center gap-2 text-xs font-semibold text-primary">
+                    <Shield className="size-4" />
+                    {tr('FX & Macro Profile', 'ملف حساسية العملة والاقتصاد الكلي')}
+                  </div>
+                  <p className="text-xs leading-relaxed text-muted-foreground">
+                    {isAr ? detailedProfile.fxProfileAr : detailedProfile.fxProfileEn}
+                  </p>
+                </div>
+
+                <div>
+                  <h3 className="mb-2.5 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                    <Briefcase className="size-3.5 text-primary" />
+                    {tr('Core Business Segments', 'قطاعات الأعمال الرئيسية')}
+                  </h3>
+                  <div className="grid gap-2 sm:grid-cols-2">
+                    {(isAr ? detailedProfile.segmentsAr : detailedProfile.segmentsEn).map(
+                      (seg) => (
+                        <div
+                          key={seg}
+                          className="rounded-lg border border-border bg-secondary/40 px-3 py-2.5 text-xs font-medium"
+                        >
+                          {seg}
+                        </div>
+                      )
+                    )}
+                  </div>
+                </div>
+              </div>
+            </SectionCard>
+
+            <SectionCard
+              title={tr('Corporate Identity & Contacts', 'بيانات الشركة والتواصل')}
+              subtitle={`EGX #${company.rank} · ${intel.profile.isin}`}
+            >
+              <dl className="divide-y divide-border text-sm">
+                <div className="flex items-start justify-between gap-3 px-4 py-3">
+                  <dt className="flex items-center gap-2 text-xs text-muted-foreground">
+                    <Building2 className="size-3.5" />
+                    {tr('EGX Sector', 'قطاع البورصة')}
+                  </dt>
+                  <dd className="text-end text-xs font-semibold">
+                    {isAr ? company.sectorAr : company.sector}
+                  </dd>
+                </div>
+                <div className="flex items-start justify-between gap-3 px-4 py-3">
+                  <dt className="flex items-center gap-2 text-xs text-muted-foreground">
+                    <Calendar className="size-3.5" />
+                    {tr('Founded / Listed', 'التأسيس / القيد')}
+                  </dt>
+                  <dd dir="ltr" className="font-mono text-xs">
+                    {detailedProfile.founded} · {intel.profile.listingDate}
+                  </dd>
+                </div>
+                <div className="flex items-start justify-between gap-3 px-4 py-3">
+                  <dt className="flex items-center gap-2 text-xs text-muted-foreground">
+                    <MapPin className="size-3.5" />
+                    {tr('Headquarters', 'المقر الرئيسي')}
+                  </dt>
+                  <dd className="text-end text-xs">
+                    {isAr ? detailedProfile.hqAr : detailedProfile.hqEn}
+                  </dd>
+                </div>
+                <div className="flex items-start justify-between gap-3 px-4 py-3">
+                  <dt className="flex items-center gap-2 text-xs text-muted-foreground">
+                    <UserCheck className="size-3.5" />
+                    {tr('Leadership', 'الإدارة التنفيذية')}
+                  </dt>
+                  <dd className="text-end text-xs">
+                    {isAr ? detailedProfile.ceoAr : detailedProfile.ceoEn}
+                  </dd>
+                </div>
+                <div className="flex items-start justify-between gap-3 px-4 py-3">
+                  <dt className="flex items-center gap-2 text-xs text-muted-foreground">
+                    <Globe className="size-3.5" />
+                    {tr('Website', 'الموقع الرسمي')}
+                  </dt>
+                  <dd dir="ltr" className="font-mono text-xs text-primary">
+                    {detailedProfile.website}
+                  </dd>
+                </div>
+                <div className="flex items-start justify-between gap-3 px-4 py-3">
+                  <dt className="flex items-center gap-2 text-xs text-muted-foreground">
+                    <Mail className="size-3.5" />
+                    {tr('Investor Relations', 'علاقات المستثمرين')}
+                  </dt>
+                  <dd dir="ltr" className="font-mono text-xs">
+                    {detailedProfile.irEmail}
+                  </dd>
+                </div>
+                <div className="flex items-start justify-between gap-3 px-4 py-3">
+                  <dt className="text-xs text-muted-foreground">
+                    {tr('Shares / Free Float', 'الأسهم / التداول الحر')}
+                  </dt>
+                  <dd dir="ltr" className="font-mono text-xs">
+                    {fmt.money(intel.profile.sharesOutstanding)}M · {intel.profile.freeFloat}%
+                  </dd>
+                </div>
+              </dl>
+            </SectionCard>
+          </div>
+
+          <div className="grid gap-6 md:grid-cols-2">
+            <SectionCard
+              title={tr('Key Strengths & Value Drivers', 'نقاط القوة ومحركات القيمة')}
+              action={<CheckCircle2 className="size-4 text-positive" />}
+            >
+              <ul className="space-y-3 p-5 text-sm">
+                {(isAr ? detailedProfile.highlightsAr : detailedProfile.highlightsEn).map(
+                  (point) => (
+                    <li key={point} className="flex items-start gap-2.5">
+                      <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-positive" />
+                      <span className="leading-6 text-foreground/90">{point}</span>
+                    </li>
+                  )
+                )}
+              </ul>
+            </SectionCard>
+
+            <SectionCard
+              title={tr('Key Risk Factors', 'أبرز عوامل المخاطرة')}
+              action={<AlertTriangle className="size-4 text-warning" />}
+            >
+              <ul className="space-y-3 p-5 text-sm">
+                {(isAr ? detailedProfile.risksAr : detailedProfile.risksEn).map((risk) => (
+                  <li key={risk} className="flex items-start gap-2.5">
+                    <AlertTriangle className="mt-0.5 size-4 shrink-0 text-warning" />
+                    <span className="leading-6 text-foreground/90">{risk}</span>
+                  </li>
+                ))}
+              </ul>
+            </SectionCard>
+          </div>
+        </div>
+      )}
 
       {tab === 'overview' && (
         <div className="space-y-6">

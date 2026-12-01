@@ -42,10 +42,10 @@ const RAW_NEWS = [
   {
     id: 'news-1',
     ticker: 'COMI',
-    companyName: 'Commercial International Bank',
-    companyNameAr: 'البنك التجاري الدولي',
-    title: 'CIB Expands Corporate Loan Portfolio with 18% Net Interest Margin Expansion',
-    titleAr: 'البنك التجاري الدولي يوسع محفظة قروض الشركات مع نمو هامش الفائدة بنسبة 18%',
+    companyName: 'Commercial International Bank - Egypt (CIB)',
+    companyNameAr: 'البنك التجاري الدولي - مصر (سي آي بي)',
+    title: 'CIB posts a jump in quarterly net profit as net interest margin (NIM) improves',
+    titleAr: 'التجاري الدولي: قفزة في صافي الأرباح الفصلية مع تحسن هوامش الفائدة الصافية',
     summary:
       'Strong demand in corporate credit, trade finance and digital transaction banking drove quarterly operating earnings above consensus.',
     summaryAr:
@@ -53,21 +53,60 @@ const RAW_NEWS = [
     sentiment: 'bullish' as const,
     impact: 'high' as const,
     aiTakeaway:
-      'Direct catalyst for ROE expansion above 32%; high Tier-1 capital adequacy shields against localized rate cycle shifts.',
+      'Strong placements protect the bank from cost of funds, and a high capital adequacy ratio supports generous cash dividends that lift institutional confidence.',
     aiTakeawayAr:
-      'محفز مباشر لارتفاع العائد على حقوق الملكية فوق 32%؛ كفاية رأس المال المرتفعة تحمي السهم من تقلبات الفائدة.',
-    date: '2026-09-24',
+      'قوة توظيفات البنك تحميه من تكلفة الأموال، ومعدل كفاية رأس المال المرتفع يدعم توزيعات نقدية سخية تعزز ثقة المؤسسات.',
+    date: '2026-11-29',
     source: 'Stockscene Intelligence / EGX Disclosures',
     readMinutes: 3,
   },
   {
     id: 'news-2',
+    ticker: 'ORAS',
+    companyName: 'Orascom Construction PLC',
+    companyNameAr: 'أوراسكوم كونستراكشون بي إل سي',
+    title: 'Orascom Construction adds USD 580M in US data center and MENA renewable awards',
+    titleAr: 'أوراسكوم كونستراكشون تضيف عقوداً بقيمة 580 مليون دولار بمراكز البيانات والطاقة المتجددة',
+    summary:
+      'Consolidated backlog continues expanding across US commercial/data center projects and MENA infrastructure.',
+    summaryAr:
+      'استمرار توسع حجم الأعمال المتعاقد عليها في مراكز البيانات الأمريكية ومشروعات البنية التحتية بالشرق الأوسط.',
+    sentiment: 'bullish' as const,
+    impact: 'high' as const,
+    aiTakeaway:
+      'USD-denominated reporting and hard-currency backlog make ORAS a direct FX hedge with sustainable USD dividends.',
+    aiTakeawayAr:
+      'القوائم المالية والتوزيعات المقومة بالدولار وحجم الأعمال الدولي تجعل السهم تحوطاً مباشراً ضد تقلبات العملة.',
+    date: '2026-11-29',
+    source: 'Company Disclosure',
+    readMinutes: 3,
+  },
+  {
+    id: 'news-3',
+    ticker: 'ABUK',
+    companyName: 'Abu Qir Fertilizers and Chemical Industries',
+    companyNameAr: 'أبوقير للأسمدة والصناعات الكيماوية',
+    title: 'Abu Qir Fertilizers: steady natural gas supply to plants and stable global urea demand',
+    titleAr: 'أبوقير للأسمدة: انتظام إمدادات الغاز الطبيعي للمصانع واستقرار الطلب العالمي على اليوريا',
+    summary:
+      "Steady natural gas supply to the company's plants and stable global demand for urea.",
+    summaryAr: 'انتظام إمدادات الغاز الطبيعي لمصانع الشركة واستقرار الطلب العالمي على اليوريا.',
+    sentiment: 'bullish' as const,
+    impact: 'medium' as const,
+    aiTakeaway:
+      'Keeps operating margins high and supports continued export cash flows in US dollars.',
+    aiTakeawayAr: 'يحافظ على هوامش الربح التشغيلية العالية ويضمن استمرار التدفقات التصديرية الدولارية.',
+    date: '2026-11-29',
+    source: 'EGX Disclosures',
+    readMinutes: 2,
+  },
+  {
+    id: 'news-4',
     ticker: 'TMGH',
-    companyName: 'Talaat Moustafa Group',
+    companyName: 'Talaat Moustafa Group Holding',
     companyNameAr: 'مجموعة طلعت مصطفى القابضة',
     title: 'TMG Reports Record Hospitality & Regional Presales Backlog of EGP 240B',
-    titleAr:
-      'طلعت مصطفى تسجل مبيعات وحجوزات قياسية بقيمة 240 مليار جنيه بدعم التوسع الإقليمي والفنادق',
+    titleAr: 'طلعت مصطفى تسجل مبيعات وحجوزات قياسية بقيمة 240 مليار جنيه بدعم التوسع الإقليمي والفنادق',
     summary:
       'Strong pre-sales velocity in SouthMED and Banan Riyadh secures predictable multi-year revenue recognition and USD cash generation.',
     summaryAr:
@@ -78,37 +117,36 @@ const RAW_NEWS = [
       'Secures multi-year forward revenue visibility; foreign-currency inflows form a structural re-rating foundation for equity value.',
     aiTakeawayAr:
       'يؤمن وضوح الإيرادات لأكثر من 4 سنوات؛ التدفقات الدولارية توفر أساساً قوياً لإعادة تقييم السهم إيجابياً.',
-    date: '2026-09-23',
+    date: '2026-11-26',
     source: 'Company Press Release',
     readMinutes: 4,
   },
   {
-    id: 'news-3',
-    ticker: 'SWDY',
-    companyName: 'Elsewedy Electric',
-    companyNameAr: 'السويدي إليكتريك',
-    title:
-      'Elsewedy Secures Grid Modernization and Renewable Transmission Contracts Across GCC & Africa',
-    titleAr: 'السويدي إليكتريك تقتنص عقود تحديث شبكات ونقل طاقة متجددة في الخليج وأفريقيا',
+    id: 'news-5',
+    ticker: 'HRHO',
+    companyName: 'EFG Holding',
+    companyNameAr: 'مجموعة إي إف جي القابضة',
+    title: 'EFG Holding posts strong GCC advisory fees alongside Valu & BANK NXT expansion',
+    titleAr: 'مجموعة إي إف جي القابضة تحقق نمواً قوياً في رسوم الاستشارات الخليجية وتوسع فاليو وبنك نكست',
     summary:
-      'New contracted backlog additions reach USD 620M across high-voltage cables, substations and regional EPC infrastructure.',
+      'Regional equity capital markets activity and consumer finance volume lifted consolidated operating revenue across all three platforms.',
     summaryAr:
-      'إضافة تعاقدات جديدة بقيمة 620 مليون دولار تشمل كابلات الضغط العالي ومحطات المحولات والمقاولات المتخصصة.',
+      'نشاط أسواق المال الخليجية ونمو محفظة التمويل الاستهلاكي يرفعان الإيرادات التشغيلية المجمعة عبر المنصات الثلاث.',
     sentiment: 'bullish' as const,
-    impact: 'medium' as const,
+    impact: 'high' as const,
     aiTakeaway:
-      'Geographic diversification of revenues and high-margin export contracts safeguard double-digit EBITDA margin resilience.',
+      'Hard-currency GCC brokerage/IB fees provide an FX buffer while NBFI lending growth supports multiple re-rating.',
     aiTakeawayAr:
-      'تنوع الإيرادات جغرافياً وعقود التصدير ذات الهامش المرتفع تدعم صمود هوامش الأرباح التشغيلية حتى نهاية 2027.',
-    date: '2026-09-22',
-    source: 'MENA Energy Feed',
+      'الرسوم الخليجية بالعملة الصعبة تدعم التحوط الدولاري بينما يعزز نمو التمويل غير المصرفي إعادة تقييم السهم.',
+    date: '2026-11-24',
+    source: 'Stockscene Intelligence',
     readMinutes: 3,
   },
   {
-    id: 'news-4',
+    id: 'news-6',
     ticker: 'FWRY',
-    companyName: 'Fawry Banking & Payment',
-    companyNameAr: 'فوري لتكنولوجيا البنوك والمدفوعات',
+    companyName: 'Fawry for Banking Technology and Electronic Payments',
+    companyNameAr: 'فوري لتكنولوجيا البنوك والمدفوعات الإلكترونية',
     title: 'Fawry Digital POS Gross Transaction Volume and Microfinance Portfolio Surge',
     titleAr: 'فوري تسجل طفرة في حجم معاملات نقاط البيع ونمو محفظة التمويل متناهي الصغر',
     summary:
@@ -121,164 +159,57 @@ const RAW_NEWS = [
       'Operating leverage in financial services and higher-yield lending expand net margins faster than gross top-line volumes.',
     aiTakeawayAr:
       'الرافعة التشغيلية وخدمات الإقراض ذات العائد المرتفع تسرعان نمو صافي الربح مقارنة بنمو إجمالي المعاملات.',
-    date: '2026-09-21',
+    date: '2026-11-21',
     source: 'Fintech Watch',
     readMinutes: 2,
   },
   {
-    id: 'news-5',
-    ticker: 'EAST',
-    companyName: 'Eastern Company',
-    companyNameAr: 'الشرقية - إيسترن كومباني',
-    title:
-      'Eastern Company Stabilizes Production After Securing Raw Tobacco Strategic Stockpiles',
-    titleAr: 'الشرقية للدخان ترفع معدلات التشغيل بعد تأمين مخزون استراتيجي من التبغ الخام',
+    id: 'news-7',
+    ticker: 'EFID',
+    companyName: 'Edita Food Industries',
+    companyNameAr: 'إيديتا للصناعات الغذائية',
+    title: 'Edita expands regional snack exports and sustains margins through tiered pricing',
+    titleAr: 'إيديتا توسع صادرات الأغذية الخفيفة وتحافظ على الهوامش عبر التسعير المرن',
     summary:
-      'Factory utilization returns to optimal capacity with dynamic pricing tiers absorbing legislative excise revisions.',
+      'Strong volume recovery in cakes and croissants alongside higher export contribution supported double-digit top-line growth.',
     summaryAr:
-      'استقرار كفاءة التشغيل الصناعي مع تطبيق تعديلات سعرية مرنة تستوعب الشرائح الضريبية الرسمية.',
-    sentiment: 'neutral' as const,
+      'تعافي أحجام مبيعات الكيك والكرواسون مع نمو مساهمة الصادرات يدعمان نمواً قوياً في الإيرادات.',
+    sentiment: 'bullish' as const,
     impact: 'medium' as const,
     aiTakeaway:
-      'Preserves defensive cash generation and high dividend yield profile (~11-13%) while capping operational downside.',
-    aiTakeawayAr:
-      'يحافظ على تدفقات نقدية دفاعية وتوزيعات أرباح مجزية (~11-13%) ويحد من مخاطر انكماش الهوامش.',
-    date: '2026-09-20',
-    source: 'Market Disclosures',
+      'Brand leadership and agile pack-size strategy protect profitability against raw-material inflation.',
+    aiTakeawayAr: 'قوة العلامات التجارية ومرونة الأحجام السعرية تحميان الربحية ضد تضخم المدخلات.',
+    date: '2026-11-19',
+    source: 'Consumer Sector Brief',
     readMinutes: 2,
-  },
-  {
-    id: 'news-6',
-    ticker: '2222',
-    companyName: 'Saudi Aramco',
-    companyNameAr: 'أرامكو السعودية',
-    title: 'Saudi Aramco Boosts Global Downstream Integration and Liquid-to-Chemicals Strategy',
-    titleAr:
-      'أرامكو السعودية تعزز التكامل في قطاع التكرير والتسويق واستراتيجية تحويل السوائل إلى كيماويات',
-    summary:
-      'High-efficiency refining joint ventures and stable dividend distributions support long-term regional energy leadership.',
-    summaryAr:
-      'مشاريع التكرير المشتركة والتوزيعات النقدية المستقرة تدعم الريادة الإقليمية في قطاع الطاقة على المدى الطويل.',
-    sentiment: 'bullish' as const,
-    impact: 'high' as const,
-    aiTakeaway:
-      'Robust Free Cash Flow shields dividend commitments; chemicals integration increases long-term margin durability.',
-    aiTakeawayAr:
-      'التدفق النقدي الحر القوي يضمن استدامة التوزيعات النقدية، والتوسع الكيميائي يعزز متانة الهوامش طويلة الأجل.',
-    date: '2026-09-23',
-    source: 'Tadawul & Regional Wire',
-    readMinutes: 4,
-  },
-  {
-    id: 'news-7',
-    ticker: 'AAPL',
-    companyName: 'Apple Inc.',
-    companyNameAr: 'أبل',
-    title: 'Apple Expands On-Device AI Services and Subscription Services Revenue Growth',
-    titleAr: 'أبل توسع خدمات الذكاء الاصطناعي المدمجة بالأجهزة وتسارع نمو إيرادات الاشتراكات',
-    summary:
-      'Services segment gross margins top 74% as recurring ecosystem monetization balances global device replacement cycles.',
-    summaryAr:
-      'هوامش قطاع الخدمات تتجاوز 74% مع استمرار تحقيق الدخل المتكرر من قاعدة الأجهزة النشطة عالمياً.',
-    sentiment: 'bullish' as const,
-    impact: 'high' as const,
-    aiTakeaway:
-      'Recurring high-margin services revenue drives sustained operating cash flows and aggressive capital return programs.',
-    aiTakeawayAr:
-      'إيرادات الخدمات المتكررة ذات الهوامش المرتفعة تدعم استمرار التدفقات النقدية القوية وبرامج إعادة شراء الأسهم.',
-    date: '2026-09-22',
-    source: 'Global Tech Brief',
-    readMinutes: 3,
   },
   {
     id: 'news-8',
     ticker: 'MACRO',
-    companyName: 'Global Macro & Monetary Policy',
-    companyNameAr: 'الاقتصاد الكلي والسياسة النقدية العالمية',
-    title: 'Regional Central Banks Align Policy Stance as Sovereign Yield Curves Flatten',
-    titleAr: 'البنوك المركزية الإقليمية توازن السياسة النقدية مع استقرار منحنيات عوائد السندات',
+    companyName: 'Egypt Macro & Monetary Policy',
+    companyNameAr: 'الاقتصاد الكلي والسياسة النقدية المصرية',
+    title: 'CBE Corridor Steady as Sovereign Yield Curve Moderates Ahead of T-Bill Auction',
+    titleAr: 'استقرار كوريدور البنك المركزي مع هدوء منحنى عوائد أذون الخزانة قبل العطاء الجديد',
     summary:
-      'Disinflationary trends in regional economies provide headroom for targeted liquidity enhancements in capital markets.',
+      'Disinflationary signals provide medium-term headroom for monetary easing and equity valuation expansion on the EGX.',
     summaryAr:
-      'تباطؤ التضخم في الاقتصادات الإقليمية يتيح مساحة لتحفيز السيولة الموجهة لأسواق رأس المال.',
+      'تباطؤ التضخم يمنح مساحة متوسطة الأجل للتيسير النقدي وتحسن مضاعفات التقييم في البورصة المصرية.',
     sentiment: 'bullish' as const,
     impact: 'high' as const,
     aiTakeaway:
-      'Declining benchmark rates lower equity discount rates (WACC), driving multiple expansion across high-quality asset classes.',
-    aiTakeawayAr:
-      'انخفاض أسعار الفائدة يخفض معدل الخصم (WACC)، مما يمهد لارتفاع مضاعفات تقييم الشركات ذات الجودة العالية.',
-    date: '2026-09-24',
+      'Lower forward discount rates (WACC) support re-rating across real estate, fintech, and consumer names.',
+    aiTakeawayAr: 'انخفاض معدلات الخصم المستقبلي يدعم إعادة تقييم أسهم العقارات والتكنولوجيا المالية والأغذية.',
+    date: '2026-11-28',
     source: 'Macro Intelligence Desk',
-    readMinutes: 4,
-  },
-  {
-    id: 'news-9',
-    ticker: 'COMI',
-    companyName: 'Commercial International Bank',
-    companyNameAr: 'البنك التجاري الدولي',
-    title: 'CIB posts a jump in quarterly net profit as net interest margin (NIM) improves',
-    titleAr: 'التجاري الدولي: قفزة في صافي الأرباح الفصلية مع تحسن هوامش الفائدة الصافية',
-    summary: 'A jump in quarterly net profit alongside improving net interest margins (NIM).',
-    summaryAr: 'قفزة في صافي الأرباح الفصلية مع تحسن هوامش الفائدة الصافية (NIM).',
-    sentiment: 'bullish' as const,
-    impact: 'high' as const,
-    aiTakeaway:
-      'Strong placements protect the bank from cost of funds, and a high capital adequacy ratio supports generous cash dividends that lift institutional confidence.',
-    aiTakeawayAr:
-      'قوة توظيفات البنك تحميه من تكلفة الأموال، ومعدل كفاية رأس المال المرتفع يدعم توزيعات نقدية سخية تعزز ثقة المؤسسات.',
-    date: '2026-11-29',
-    source: 'Illustrative sample (supplied example)',
-    readMinutes: 2,
-  },
-  {
-    id: 'news-10',
-    ticker: 'SWDY',
-    companyName: 'Elsewedy Electric',
-    companyNameAr: 'السويدي إليكتريك',
-    title:
-      'Elsewedy signs new energy export contracts in Africa and the Gulf worth over USD 150M',
-    titleAr:
-      'السويدي إليكتريك توقع حزمة عقود تصديرية جديدة للطاقة في إفريقيا والخليج بقيمة تتجاوز 150 مليون دولار',
-    summary:
-      'A package of new energy export contracts in Africa and the Gulf worth over USD 150 million.',
-    summaryAr: 'توقيع حزمة عقود تصديرية جديدة للطاقة في إفريقيا والخليج بقيمة تتجاوز 150 مليون دولار.',
-    sentiment: 'bullish' as const,
-    impact: 'high' as const,
-    aiTakeaway:
-      "65% of the company's revenue is export revenue in hard currency, which makes the stock a textbook hedge against local exchange-rate swings.",
-    aiTakeawayAr:
-      '65% من إيرادات الشركة تصديرية بالعملة الصعبة، ما يجعل السهم تحوطاً نموذجياً ضد تقلبات سعر الصرف المحلي.',
-    date: '2026-11-29',
-    source: 'Illustrative sample (supplied example)',
-    readMinutes: 2,
-  },
-  {
-    id: 'news-11',
-    ticker: 'ABUK',
-    companyName: 'Abu Qir Fertilizers',
-    companyNameAr: 'أبو قير للأسمدة',
-    title:
-      'Abu Qir Fertilizers: steady natural gas supply to plants and stable global urea demand',
-    titleAr: 'أبو قير للأسمدة: انتظام إمدادات الغاز الطبيعي للمصانع واستقرار الطلب العالمي على اليوريا',
-    summary:
-      "Steady natural gas supply to the company's plants and stable global demand for urea.",
-    summaryAr: 'انتظام إمدادات الغاز الطبيعي لمصانع الشركة واستقرار الطلب العالمي على اليوريا.',
-    sentiment: 'bullish' as const,
-    impact: 'medium' as const,
-    aiTakeaway:
-      'Keeps operating margins high and supports continued export cash flows in dollars.',
-    aiTakeawayAr: 'يحافظ على هوامش الربح التشغيلية العالية ويضمن استمرار التدفقات التصديرية الدولارية.',
-    date: '2026-11-29',
-    source: 'Illustrative sample (supplied example)',
-    readMinutes: 2,
+    readMinutes: 3,
   },
 ]
 
-const FX_TICKERS = ['SWDY', 'ABUK', 'TMGH', 'EAST']
+const FX_TICKERS = ['ORAS', 'ABUK', 'MFPC', 'TMGH', 'HRHO']
 
 function deriveTopics(item: (typeof RAW_NEWS)[number]): ('earnings' | 'fx')[] {
   const topics: ('earnings' | 'fx')[] = []
-  if (/earnings|profit|net interest|results/i.test(`${item.title} ${item.summary}`)) {
+  if (/earnings|profit|net interest|results|fees|margins/i.test(`${item.title} ${item.summary}`)) {
     topics.push('earnings')
   }
   if (

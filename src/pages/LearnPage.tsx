@@ -170,8 +170,8 @@ export function LearnPage() {
 
               <p className="mt-4 text-xs text-muted-foreground">
                 {tr(
-                  'Median across the 24-company sample universe',
-                  'الوسيط في النطاق التوضيحي المكوّن من 24 شركة'
+                  'Median across the 13 selected EGX companies',
+                  'الوسيط في القائمة المختارة المكوّنة من 13 شركة'
                 )}
                 :{' '}
                 <span className="font-mono" dir="ltr">

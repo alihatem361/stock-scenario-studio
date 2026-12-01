@@ -200,26 +200,22 @@ const r1 = (v: number) => Math.round(v * 10) / 10
 
 const SECTOR_MARGIN: Record<string, number> = {
   Banks: 0.34,
-  Technology: 0.19,
-  Industrial: 0.11,
+  'Non-Bank Financial Services': 0.2,
   'Real Estate': 0.21,
-  FMCG: 0.13,
-  Healthcare: 0.12,
-  Petrochemicals: 0.24,
-  Telecom: 0.17,
-  Financials: 0.15,
+  'Basic Resources': 0.26,
+  'Telecom, Media & Information Technology': 0.17,
+  'Contracting & Construction Engineering': 0.11,
+  'Food, Beverages & Tobacco': 0.15,
 }
 
 const SECTOR_ASSETS_TO_EQUITY: Record<string, number> = {
   Banks: 7.4,
-  Financials: 4.2,
-  Telecom: 2.3,
+  'Non-Bank Financial Services': 3.4,
   'Real Estate': 2.1,
-  Industrial: 1.9,
-  Petrochemicals: 1.6,
-  FMCG: 1.8,
-  Healthcare: 1.7,
-  Technology: 1.5,
+  'Basic Resources': 1.6,
+  'Telecom, Media & Information Technology': 2.3,
+  'Contracting & Construction Engineering': 1.9,
+  'Food, Beverages & Tobacco': 1.8,
 }
 
 const ANNUAL_PERIODS = ['FY2025', 'FY2024', 'FY2023', 'FY2022']

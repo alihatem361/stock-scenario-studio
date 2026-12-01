@@ -29,7 +29,7 @@ const WHATSAPP_SCENARIOS = [
 ملخص جلسة اليوم قبل افتتاح البورصة المصرية (EGX):
 
 • البنك التجاري الدولي (COMI): نتائج أعمال Q3 أظهرت نمو الأرباح 42% بدعم هوامش الفائدة.
-• السويدي إلكتريك (SWDY): توقيع عقد محطة محولات بأفريقيا بقيمة 85 مليون دولار.
+• أوراسكوم كونستراكشون (ORAS): إضافة عقود جديدة بمراكز البيانات والطاقة بقيمة 580 مليون دولار.
 • مؤشر EGX 30: يقترب من مستوى مقاومة 31,500 نقطة.
 
 مستعد للجلسة؟ اضغط على أي سهم لتحليله بالتفصيل.`,
@@ -38,7 +38,7 @@ const WHATSAPP_SCENARIOS = [
 Today's session summary before the EGX opens:
 
 • Commercial International Bank (COMI): Q3 results showed profit growth of 42%, supported by interest margins.
-• Elsewedy Electric (SWDY): signed a transformer station contract in Africa worth USD 85 million.
+• Orascom Construction (ORAS): added USD 580 million in US data center and renewable contracts.
 • EGX 30 index: approaching the 31,500 point resistance level.
 
 Ready for the session? Tap any stock to analyse it in detail.`,
@@ -478,15 +478,15 @@ export function HomePage() {
 
               <div className="ms-auto max-w-[92%] rounded-xl rounded-ee-sm bg-accent px-4 py-3 text-sm leading-6">
                 {tr(
-                  'Elsewedy Electric: is it hedged against a weaker pound and higher rates?',
-                  'سهم السويدي إليكتريك.. هل هو متحوط ضد تراجع الجنيه ورفع الفائدة؟'
+                  'Orascom Construction (ORAS): is it hedged against a weaker pound and higher rates?',
+                  'سهم أوراسكوم كونستراكشون (ORAS).. هل هو متحوط ضد تراجع الجنيه ورفع الفائدة؟'
                 )}
               </div>
 
               <div className="mt-3 max-w-[96%] rounded-xl rounded-es-sm border border-primary/20 bg-primary/5 px-4 py-3 text-sm leading-6">
                 {tr(
-                  "Yes, in large part. About 65% of Elsewedy's revenue is export revenue in US dollars, which cushions a weaker pound. On the debt side, most of its debt is short-term credit tied to existing projects. Tap for the full details.",
-                  'نعم، إلى حد كبير. 65% من إيرادات السويدي تصديرية بالدولار، مما يشكل مصداً قوياً لتراجع العملة، في حين أن هيكل ديونه معظمه ائتمان قصير الأجل مرتبط بتمويل مشروعات قائمة. اضغط لعرض التفاصيل الكاملة.'
+                  'Yes, strongly. Orascom Construction reports consolidated financials and pays dividends in US dollars, backed by US data center & GCC infrastructure backlog and a net cash balance sheet. Tap for the full profile.',
+                  'نعم، بقوة. تقارير أوراسكوم كونستراكشون وتوزيعاتها مقومة بالدولار الأمريكي، بدعم حجم أعمال دولي في مراكز البيانات الأمريكية والخليج ومركز نقدي صافي قوي. اضغط لعرض الملف التعريفي الكامل.'
                 )}
                 <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs">
                   <span className="text-muted-foreground">
@@ -494,10 +494,10 @@ export function HomePage() {
                     <span dir="ltr">{TICKER_AS_OF}</span>
                   </span>
                   <Link
-                    to="/stocks/SWDY"
+                    to="/stocks/ORAS"
                     className="font-semibold text-primary hover:underline"
                   >
-                    {tr('Full SWDY details', 'تفاصيل السويدي الكاملة')}
+                    {tr('Full ORAS profile', 'ملف أوراسكوم الكامل')}
                   </Link>
                 </div>
               </div>

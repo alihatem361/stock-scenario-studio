@@ -20,8 +20,8 @@ const COLORS = ['var(--chart-1)', 'var(--chart-2)', 'var(--chart-3)', 'var(--cha
 export function ComparePage() {
   const { lang, tr } = useThemeLang()
   const isAr = lang === 'ar'
-  const [selected, setSelected] = useState<string[]>(['COMI', 'SWDY', 'TMGH'])
-  const [picker, setPicker] = useState('EAST')
+  const [selected, setSelected] = useState<string[]>(['COMI', 'TMGH', 'ORAS'])
+  const [picker, setPicker] = useState('HRHO')
 
   const stocks = selected
     .map((t) => COMPANIES.find((c) => c.ticker === t))

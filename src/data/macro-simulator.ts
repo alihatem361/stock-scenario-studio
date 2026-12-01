@@ -72,14 +72,12 @@ export const MACRO_SCENARIOS: MacroScenarioPreset[] = [
 
 const SECTOR_SENSITIVITY: Record<string, MacroDrivers> = {
   Banks: { rate: 0.9, oil: 0.05, usd: 0.15 },
-  Technology: { rate: -2.4, oil: -0.1, usd: -0.5 },
-  Industrial: { rate: -1.1, oil: -0.35, usd: -0.45 },
-  'Real Estate': { rate: -2.0, oil: -0.05, usd: -0.6 },
-  FMCG: { rate: -0.6, oil: -0.25, usd: -0.4 },
-  Healthcare: { rate: -0.8, oil: -0.1, usd: -0.35 },
-  Petrochemicals: { rate: -0.4, oil: 0.75, usd: 0.25 },
-  Telecom: { rate: -0.7, oil: -0.1, usd: -0.3 },
-  Financials: { rate: 0.4, oil: 0.05, usd: 0.1 },
+  'Non-Bank Financial Services': { rate: -1.4, oil: -0.05, usd: -0.25 },
+  'Real Estate': { rate: -2.0, oil: -0.05, usd: -0.45 },
+  'Basic Resources': { rate: -0.35, oil: 0.75, usd: 0.65 },
+  'Telecom, Media & Information Technology': { rate: -0.7, oil: -0.1, usd: -0.3 },
+  'Contracting & Construction Engineering': { rate: -0.5, oil: 0.15, usd: 0.55 },
+  'Food, Beverages & Tobacco': { rate: -0.6, oil: -0.25, usd: -0.35 },
 }
 
 const INDEX_SENSITIVITY: Record<string, MacroDrivers> = {

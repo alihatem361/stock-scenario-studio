@@ -1,21 +1,31 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { ArrowRight, Bot, MessageSquare, Mic, Pause, Play, Radar, Star } from 'lucide-react'
-import { isMarketSessionOpen, TICKER_AS_OF } from '@/components/layout/Shell'
+import {
+  ArrowRight,
+  Bot,
+  Globe,
+  LockKeyhole,
+  MessageSquare,
+  Mic,
+  Pause,
+  Play,
+  Radar,
+  Star,
+} from 'lucide-react'
+import { TICKER_AS_OF } from '@/components/layout/Shell'
 import { NewsCard } from '@/components/NewsCard'
 import {
   Button,
   ChangeBadge,
   PageHeader,
   SectionCard,
-  Sparkline,
   StockMiniList,
   useWatchlist,
 } from '@/components/ui/Primitives'
 import { UsdRadarTable } from '@/components/UsdRadarTable'
 import { getCompanyIntel } from '@/data/company-intel'
 import { getMacroProfile } from '@/data/macro-profile'
-import { COMPANIES, MARKET_INDICES, MARKET_SESSIONS, SECTOR_SUMMARIES } from '@/data/market'
+import { COMPANIES, SECTOR_SUMMARIES } from '@/data/market'
 import { getNewsForTicker, MARKET_NEWS } from '@/data/news'
 import { getPortfolioWeights } from '@/lib/labs-store'
 import { useThemeLang } from '@/lib/theme-lang'
@@ -69,11 +79,11 @@ const BRIEFING_SECTIONS = {
     },
     {
       title: 'Currency and rates',
-      text: 'The pound is stable around 48.55 per dollar ahead of the new treasury bill auction. Export sectors (petrochemicals and cables) keep an attractive valuation as a direct hedge against inflation.',
+      text: 'The pound is stable around 48.55 per dollar ahead of the new treasury bill auction. Export sectors (Basic Resources and Construction) keep an attractive valuation as a direct hedge against inflation.',
     },
     {
       title: 'Stock in focus',
-      text: 'Talaat Moustafa (TMGH) is targeting returns from regional projects and Ras El-Hekma, while record liquidity is heading to Elsewedy (SWDY) alongside regional energy project expansions.',
+      text: 'Talaat Moustafa (TMGH) is targeting returns from regional projects and Ras El-Hekma, while institutional liquidity is heading to Orascom Construction (ORAS) and EFG Holding (HRHO).',
     },
   ],
   ar: [
@@ -83,11 +93,11 @@ const BRIEFING_SECTIONS = {
     },
     {
       title: 'محور العملة والفائدة',
-      text: 'استقرار سعر صرف الجنيه عند 48.55 مع ترقب عطاء أذون الخزانة الجديد؛ القطاعات التصديرية (البتروكيماويات والأسلاك) تحافظ على جاذبية التقييم كتحوط مباشر ضد التضخم.',
+      text: 'استقرار سعر صرف الجنيه عند 48.55 مع ترقب عطاء أذون الخزانة الجديد؛ القطاعات التصديرية (الموارد الأساسية والمقاولات) تحافظ على جاذبية التقييم كتحوط مباشر ضد التضخم.',
     },
     {
       title: 'سهم اليوم تحت المجهر',
-      text: 'سهم طلعت مصطفى (TMGH) يستهدف عوائد المشروعات الإقليمية ورأس الحكمة، وسيولة قياسية تتجه لسهم السويدي (SWDY) بالتزامن مع توسعات مشروعات الطاقة الإقليمية.',
+      text: 'سهم طلعت مصطفى (TMGH) يستهدف عوائد المشروعات الإقليمية ورأس الحكمة، بينما تتجه السيولة المؤسسية نحو أوراسكوم كونستراكشون (ORAS) وإي إف جي القابضة (HRHO).',
     },
   ],
 }
@@ -375,13 +385,7 @@ function SessionBriefingCard() {
 export function MarketsPage() {
   const { lang, tr } = useThemeLang()
   const navigate = useNavigate()
-  const [now, setNow] = useState<Date>(() => new Date())
   const [pulseFilter, setPulseFilter] = useState<'all' | 'high' | 'fx' | 'earnings'>('all')
-
-  useEffect(() => {
-    const id = window.setInterval(() => setNow(new Date()), 60000)
-    return () => window.clearInterval(id)
-  }, [])
 
   const filteredNews = useMemo(
     () =>
@@ -554,59 +558,35 @@ export function MarketsPage() {
         </div>
       </section>
 
-      <div className="mb-3 mt-8 flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="text-lg font-semibold">{tr('Global context', 'السياق العالمي')}</h2>
-        <span className="text-xs text-muted-foreground">{tr('Live readings', 'قراءات لحظية')}</span>
-      </div>
-
-      <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-5">
-        {MARKET_INDICES.map((idx) => (
-          <div key={idx.name} className="lift rounded-lg border border-border bg-card p-4">
-            <div className="flex items-start justify-between gap-2">
-              <div className="min-w-0">
-                <div className="truncate text-xs text-muted-foreground">{idx.name}</div>
-                <div className="truncate text-[10px] text-muted-foreground">
-                  {lang === 'ar' ? idx.regionAr : idx.region}
-                </div>
-                <div dir="ltr" className="mt-2 font-mono text-2xl">
-                  {idx.value}
-                </div>
-              </div>
-              <ChangeBadge value={idx.change} />
+      <section
+        className="mt-8 rounded-xl border border-dashed border-border bg-card/60 p-6 md:p-8"
+        aria-label={tr('Global context', 'السياق العالمي')}
+      >
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5">
+            <div className="flex size-10 items-center justify-center rounded-lg border border-warning/30 bg-warning/10 text-warning">
+              <Globe className="size-5" />
             </div>
-            <div className="mt-4 h-12">
-              <Sparkline points={idx.points} positive={idx.change >= 0} />
+            <div>
+              <div className="flex items-center gap-2">
+                <h2 className="text-lg font-semibold">
+                  {tr('Global context', 'السياق العالمي')}
+                </h2>
+                <span className="inline-flex items-center gap-1 rounded border border-warning/40 bg-warning/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-warning">
+                  <LockKeyhole className="size-3" />
+                  {tr('Coming soon', 'قريباً')}
+                </span>
+              </div>
+              <p className="mt-1 text-sm text-muted-foreground">
+                {tr(
+                  'Global indices (S&P 500, Nasdaq 100, Dow Jones, TASI) and international trading session clocks are coming soon. Focus is currently dedicated to the Egyptian Exchange (EGX).',
+                  'المؤشرات العالمية (S&P 500 وNasdaq وDow Jones وتاسي) وساعات جلسات الأسواق الدولية ستكون متاحة قريباً. التركيز حالياً مخصص بالكامل للبورصة المصرية (EGX).'
+                )}
+              </p>
             </div>
           </div>
-        ))}
-      </div>
-
-      <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        {MARKET_SESSIONS.map((s) => {
-          const isOpen = isMarketSessionOpen(s.zone, s.open, s.close, undefined, now)
-          return (
-            <div key={s.name} className="rounded-lg border border-border bg-card p-4">
-              <div className="flex items-center justify-between gap-2">
-                <div className="flex min-w-0 items-center gap-2">
-                  <i
-                    className={`size-1.5 shrink-0 rounded-full ${
-                      isOpen ? 'bg-positive' : 'bg-muted-foreground/50'
-                    }`}
-                  />
-                  <span className="truncate text-sm font-medium">
-                    {lang === 'ar' ? s.nameAr : s.name}
-                  </span>
-                </div>
-                <ChangeBadge value={s.change} />
-              </div>
-              <div className="mt-2 flex items-center justify-between text-[10px] text-muted-foreground">
-                <span className="font-mono">{s.hours}</span>
-                <span>{isOpen ? tr('Open', 'مفتوحة') : tr('Closed', 'مغلقة')}</span>
-              </div>
-            </div>
-          )
-        })}
-      </div>
+        </div>
+      </section>
 
       <div className="mt-4 grid gap-4 xl:grid-cols-[1.35fr_.65fr]">
         <SectionCard

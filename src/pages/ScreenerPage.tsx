@@ -115,8 +115,8 @@ export function ScreenerPage() {
         eyebrow={tr('MULTI-FACTOR ENGINE', 'محرك متعدد العوامل')}
         title={tr('Stock screener', 'فاحص الأسهم')}
         description={tr(
-          'Filter the 24-company EGX sample universe across valuation, profitability, growth, dividends, leverage, and momentum.',
-          'صفِّ النطاق التوضيحي للبورصة المصرية وفق التقييم والربحية والنمو والتوزيعات والرفع المالي والزخم.'
+          'Filter the 13 selected EGX companies across valuation, profitability, growth, dividends, leverage, and momentum.',
+          'صفِّ الشركات الـ 13 المختارة في البورصة المصرية وفق التقييم والربحية والنمو والتوزيعات والرفع المالي والزخم.'
         )}
       />
 

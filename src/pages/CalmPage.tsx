@@ -20,10 +20,10 @@ export function CalmPage() {
 
   const opportunities = [
     {
-      key: 'SWDY',
+      key: 'ORAS',
       icon: Shield,
       title: tr('Inflation shield', 'درع الدولار والتضخم'),
-      line: tr('Export revenues protect your cash value.', 'إيرادات تصديرية تحمي قيمتك النقدية.'),
+      line: tr('USD reporting and international backlog protect your cash value.', 'التقارير الدولارية وحجم الأعمال الدولي تحمي قيمتك النقدية.'),
     },
     {
       key: 'EFIH',

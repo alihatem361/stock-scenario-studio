@@ -1,3 +1,5 @@
+import { COMPANIES } from '@/data/market'
+
 export interface PortfolioWeightItem {
   ticker: string
   weight: number
@@ -21,22 +23,23 @@ export interface PriceAlert {
 }
 
 const STRATEGY_KEY = 'stockscene-strategy-answers'
-const WEIGHTS_KEY = 'stockscene-portfolio'
-const HOLDINGS_KEY = 'stockscene_portfolio_v1'
-const WATCHLIST_KEY = 'stockscene_watchlist_v1'
+const WEIGHTS_KEY = 'stockscene-portfolio-v2'
+const HOLDINGS_KEY = 'stockscene_portfolio_v2'
+const WATCHLIST_KEY = 'stockscene_watchlist_v2'
 const ALERTS_KEY = 'stockscene_alerts_v1'
 
 const TICKER_RE = /^[A-Za-z0-9]{1,10}$/
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/
+const VALID_TICKERS = new Set(COMPANIES.map((c) => c.ticker))
 
 const DEFAULT_WEIGHTS: PortfolioWeightItem[] = [
   { ticker: 'COMI', weight: 30 },
-  { ticker: 'SWDY', weight: 25 },
   { ticker: 'TMGH', weight: 25 },
-  { ticker: 'EAST', weight: 20 },
+  { ticker: 'ABUK', weight: 25 },
+  { ticker: 'HRHO', weight: 20 },
 ]
 
-const DEFAULT_WATCHLIST = ['COMI', 'SWDY', 'TMGH', 'FWRY', 'ABUK', 'EAST']
+const DEFAULT_WATCHLIST = ['COMI', 'TMGH', 'ABUK', 'ORAS', 'HRHO', 'FWRY']
 
 const DEFAULT_HOLDINGS: PortfolioHolding[] = [
   {
@@ -48,12 +51,12 @@ const DEFAULT_HOLDINGS: PortfolioHolding[] = [
     notes: 'Core EGX30 banking anchor',
   },
   {
-    id: 'seed-swdy',
-    ticker: 'SWDY',
-    shares: 400,
-    averageCost: 39.5,
+    id: 'seed-oras',
+    ticker: 'ORAS',
+    shares: 80,
+    averageCost: 298.0,
     purchaseDate: '2026-05-03',
-    notes: 'USD export hedge (65% FX revenue)',
+    notes: 'USD reporting & global construction hedge',
   },
   {
     id: 'seed-tmgh',
@@ -61,15 +64,15 @@ const DEFAULT_HOLDINGS: PortfolioHolding[] = [
     shares: 300,
     averageCost: 54.0,
     purchaseDate: '2026-06-18',
-    notes: 'Regional presales USD inflows',
+    notes: 'Regional presales & hospitality USD inflows',
   },
   {
     id: 'seed-abuk',
     ticker: 'ABUK',
     shares: 180,
-    averageCost: 62.4,
+    averageCost: 58.4,
     purchaseDate: '2026-07-08',
-    notes: 'Dividend & export cash flow',
+    notes: 'Dividend & USD urea export cash flow',
   },
 ]
 
@@ -100,7 +103,10 @@ export function saveStrategyAnswers(answers: Record<string, string>) {
 }
 
 export function getPortfolioWeights(): PortfolioWeightItem[] {
-  return readSession<PortfolioWeightItem[]>(WEIGHTS_KEY) ?? DEFAULT_WEIGHTS
+  const stored = readSession<PortfolioWeightItem[]>(WEIGHTS_KEY)
+  if (!stored) return DEFAULT_WEIGHTS
+  const filtered = stored.filter((w) => VALID_TICKERS.has(w.ticker))
+  return filtered.length > 0 ? filtered : DEFAULT_WEIGHTS
 }
 
 export function savePortfolioWeights(items: PortfolioWeightItem[]) {
@@ -114,6 +120,7 @@ function isValidHolding(item: unknown): item is PortfolioHolding {
     typeof h.id === 'string' &&
     typeof h.ticker === 'string' &&
     TICKER_RE.test(h.ticker) &&
+    VALID_TICKERS.has(h.ticker.toUpperCase()) &&
     typeof h.shares === 'number' &&
     Number.isFinite(h.shares) &&
     h.shares > 0 &&
@@ -151,7 +158,9 @@ export function getWatchlist(): string[] {
     const raw = localStorage.getItem(WATCHLIST_KEY)
     if (!raw) return DEFAULT_WATCHLIST
     const parsed = JSON.parse(raw)
-    return Array.isArray(parsed) ? parsed.filter((x) => typeof x === 'string') : DEFAULT_WATCHLIST
+    return Array.isArray(parsed)
+      ? parsed.filter((x) => typeof x === 'string' && VALID_TICKERS.has(x.toUpperCase()))
+      : DEFAULT_WATCHLIST
   } catch {
     return DEFAULT_WATCHLIST
   }

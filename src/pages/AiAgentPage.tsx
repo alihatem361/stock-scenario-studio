@@ -68,16 +68,16 @@ function generateAgentReply(
   if (has('hedge', 'dollar', 'pound', 'usd', 'تحوط', 'دولار', 'جنيه')) {
     return {
       text: tr(
-        `Fact: SWDY (~65% hard-currency export revenue), ABUK (USD fertilizer exports), and TMGH (regional USD presales) carry the strongest FX-hedge profiles in our EGX radar.\n\nAnalysis: Export revenues expand in EGP terms when the pound weakens, offsetting domestic cost inflation. SWDY trades at ${getCompanyIntel('SWDY')?.company.pe}x P/E and ABUK at ${getCompanyIntel('ABUK')?.company.pe}x P/E.\n\nInterpretation: FX sensitivity classification is descriptive from our structured sample dataset and is not investment advice.`,
-        `الواقعة: تتصدر السويدي (SWDY بنحو 65% إيرادات تصديرية دولارية)، وأبو قير للأسمدة (ABUK بتدفقات تصديرية دولارية)، وطلعت مصطفى (TMGH بمبيعات إقليمية دولارية) رادار التحوط الدولاري.\n\nالتحليل: ترتفع الإيرادات التصديرية المقومة بالجنيه عند تراجع سعر الصرف مما يخفف أثر التضخم المحلي. يتداول SWDY عند مضاعف ${getCompanyIntel('SWDY')?.company.pe}x وABUK عند ${getCompanyIntel('ABUK')?.company.pe}x.\n\nالتفسير: تصنيف حساسية العملة وصفي من البيانات التوضيحية وليس توصية استثمارية.`
+        `Fact: ORAS (USD reporting & US/GCC backlog), ABUK (USD fertilizer exports), and TMGH (regional USD presales & luxury hospitality) carry the strongest FX-hedge profiles in our 13-stock EGX radar.\n\nAnalysis: Hard-currency revenues expand in EGP terms when the pound weakens, offsetting domestic cost inflation. ORAS trades at ${getCompanyIntel('ORAS')?.company.pe}x P/E and ABUK at ${getCompanyIntel('ABUK')?.company.pe}x P/E.\n\nInterpretation: FX sensitivity classification is descriptive from our structured sample dataset and is not investment advice.`,
+        `الواقعة: تتصدر أوراسكوم كونستراكشون (ORAS بتقارير وتوزيعات دولارية)، وأبوقير للأسمدة (ABUK بتدفقات تصديرية دولارية)، وطلعت مصطفى (TMGH بمبيعات إقليمية وفنادق دولارية) رادار التحوط الدولاري.\n\nالتحليل: ترتفع الإيرادات المقومة بالعملة الأجنبية بالجنيه عند تراجع سعر الصرف مما يخفف أثر التضخم المحلي. يتداول ORAS عند مضاعف ${getCompanyIntel('ORAS')?.company.pe}x وABUK عند ${getCompanyIntel('ABUK')?.company.pe}x.\n\nالتفسير: تصنيف حساسية العملة وصفي من البيانات التوضيحية وليس توصية استثمارية.`
       ),
-      view: { kind: 'compare', tickers: ['SWDY', 'ABUK'] },
+      view: { kind: 'compare', tickers: ['ORAS', 'ABUK'] },
     }
   }
 
   if (has('compare', 'vs', 'versus', 'مقارنة', 'قارن')) {
     const t1 = foundTickers[0] ?? 'COMI'
-    const t2 = foundTickers[1] ?? (t1 === 'COMI' ? 'SWDY' : 'COMI')
+    const t2 = foundTickers[1] ?? (t1 === 'COMI' ? 'ORAS' : 'COMI')
     const c1 = getCompanyIntel(t1)!.company
     const c2 = getCompanyIntel(t2)!.company
     return {
@@ -232,10 +232,10 @@ export function AiAgentPage() {
 
   const quickPrompts = [
     tr('What are the top 3 stocks that hedge against a weaker pound?', 'ما أفضل 3 أسهم تحوطاً ضد انخفاض الجنيه؟'),
-    tr('Compare COMI and SWDY', 'قارن COMI وSWDY'),
+    tr('Compare COMI and ORAS', 'قارن COMI وORAS'),
     tr('Show revenue growth for TMGH', 'نمو إيرادات TMGH'),
-    tr('Dividend history for EAST', 'سجل توزيعات EAST'),
-    tr('Ownership structure of FWRY', 'هيكل ملكية FWRY'),
+    tr('Dividend history for ABUK', 'سجل توزيعات ABUK'),
+    tr('Ownership structure of HRHO', 'هيكل ملكية HRHO'),
     tr('Latest disclosures for COMI', 'أحدث إفصاحات COMI'),
   ]
 

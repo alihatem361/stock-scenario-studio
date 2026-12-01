@@ -31,22 +31,30 @@ export interface TickerRibbonItem {
 
 export const TICKER_ITEMS: TickerRibbonItem[] = [
   { key: 'EGX30', label: 'EGX 30', labelAr: 'EGX 30', value: '30,550.24', change: 1.21 },
-  { key: 'COMI', label: 'CIB', labelAr: 'CIB', value: '84.50', unit: 'EGP', ticker: 'COMI' },
+  { key: 'COMI', label: 'CIB (COMI)', labelAr: 'التجاري الدولي (COMI)', value: '84.50', unit: 'EGP', ticker: 'COMI' },
   {
     key: 'TMGH',
-    label: 'TMG Holding',
-    labelAr: 'مجموعة طلعت مصطفى',
+    label: 'TMG Holding (TMGH)',
+    labelAr: 'طلعت مصطفى (TMGH)',
     value: '58.20',
     unit: 'EGP',
     ticker: 'TMGH',
   },
   {
-    key: 'SWDY',
-    label: 'Elsewedy (SWDY)',
-    labelAr: 'السويدي (SWDY)',
-    value: '42.10',
+    key: 'ORAS',
+    label: 'Orascom (ORAS)',
+    labelAr: 'أوراسكوم (ORAS)',
+    value: '316.40',
     unit: 'EGP',
-    ticker: 'SWDY',
+    ticker: 'ORAS',
+  },
+  {
+    key: 'HRHO',
+    label: 'EFG Holding (HRHO)',
+    labelAr: 'إي إف جي (HRHO)',
+    value: '21.80',
+    unit: 'EGP',
+    ticker: 'HRHO',
   },
   {
     key: 'FWRY',
