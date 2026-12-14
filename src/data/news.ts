@@ -56,7 +56,7 @@ const RAW_NEWS = [
       'Strong placements protect the bank from cost of funds, and a high capital adequacy ratio supports generous cash dividends that lift institutional confidence.',
     aiTakeawayAr:
       'قوة توظيفات البنك تحميه من تكلفة الأموال، ومعدل كفاية رأس المال المرتفع يدعم توزيعات نقدية سخية تعزز ثقة المؤسسات.',
-    date: '2026-11-29',
+    date: '2026-12-10',
     source: 'Stockscene Intelligence / EGX Disclosures',
     readMinutes: 3,
   },
@@ -77,7 +77,7 @@ const RAW_NEWS = [
       'USD-denominated reporting and hard-currency backlog make ORAS a direct FX hedge with sustainable USD dividends.',
     aiTakeawayAr:
       'القوائم المالية والتوزيعات المقومة بالدولار وحجم الأعمال الدولي تجعل السهم تحوطاً مباشراً ضد تقلبات العملة.',
-    date: '2026-11-29',
+    date: '2026-12-10',
     source: 'Company Disclosure',
     readMinutes: 3,
   },
@@ -96,7 +96,7 @@ const RAW_NEWS = [
     aiTakeaway:
       'Keeps operating margins high and supports continued export cash flows in US dollars.',
     aiTakeawayAr: 'يحافظ على هوامش الربح التشغيلية العالية ويضمن استمرار التدفقات التصديرية الدولارية.',
-    date: '2026-11-29',
+    date: '2026-12-10',
     source: 'EGX Disclosures',
     readMinutes: 2,
   },

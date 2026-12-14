@@ -16,6 +16,7 @@ import {
   Video,
 } from 'lucide-react'
 import { generateAgentReply } from '@/lib/agent-engine'
+import { COMPANIES } from '@/data/market'
 import { useThemeLang } from '@/lib/theme-lang'
 
 interface WaMessage {
@@ -39,6 +40,10 @@ interface WaChat {
   messages: WaMessage[]
 }
 
+const comi = COMPANIES.find((company) => company.ticker === 'COMI')
+if (!comi) throw new Error('COMI quote is unavailable for the WhatsApp briefing')
+const comiPrice = comi.price.toFixed(2)
+
 const INITIAL_CHATS: WaChat[] = [
   {
     id: 'stockscene-agent',
@@ -58,7 +63,7 @@ const INITIAL_CHATS: WaChat[] = [
         time: '08:45',
         text: `صباح الخير! إليك الإحاطة الاستباقية قبل افتتاح جلسة البورصة المصرية (EGX):
 
-• البنك التجاري الدولي (COMI): نمو قوي في صافي الربح مع تحسن هوامش الفائدة (NIM) عند سعر 84.50 جنيه.
+• البنك التجاري الدولي (COMI): نمو قوي في صافي الربح مع تحسن هوامش الفائدة (NIM) عند سعر ${comiPrice} جنيه.
 • أوراسكوم كونستراكشون (ORAS): إضافة عقود جديدة بمراكز البيانات والطاقة بقيمة 580 مليون دولار (تحوط دولاري قوي).
 • طلعت مصطفى (TMGH): مبيعات تعاقدية قياسية بمشروع بنان وساوث ميد تدعم التدفقات الدولارية.
 
@@ -178,7 +183,7 @@ const INITIAL_CHATS: WaChat[] = [
 
 const AGENT_ENGLISH_WELCOME = `Good morning! Here is your proactive pre-open briefing for the Egyptian Exchange (EGX):
 
-• Commercial International Bank (COMI): strong quarterly net profit growth with wider NIM at 84.50 EGP.
+• Commercial International Bank (COMI): strong quarterly net profit growth with wider NIM at ${comiPrice} EGP.
 • Orascom Construction (ORAS): added USD 580M in US data center & renewable contracts (strong USD hedge).
 • Talaat Moustafa (TMGH): record presales backlog in Banan & SouthMED supporting hard-currency inflows.
 

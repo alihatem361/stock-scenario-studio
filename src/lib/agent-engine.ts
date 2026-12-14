@@ -44,10 +44,17 @@ export function generateAgentReply(
   const prevInc = intel.annual.income[1]
 
   if (has('safe', 'portfolio', 'أمان', 'محفظت', 'ملخص', 'summarize', 'لخص')) {
+    const leaders = ['COMI', 'ORAS', 'ABUK', 'TMGH'].flatMap((ticker) =>
+      COMPANIES.filter((company) => company.ticker === ticker)
+    )
+    const leaderPrices = leaders.map((company) => `${company.ticker} at ${company.price.toFixed(2)} EGP`).join(', ')
+    const leaderPricesAr = leaders
+      .map((company) => `${company.ticker} عند ${company.price.toFixed(2)} جنيه`)
+      .join('، ')
     return {
       text: tr(
-        `Fact: Your watched EGX leaders (COMI at 84.50 EGP, ORAS at 316.40 EGP, ABUK at 61.25 EGP, TMGH at 58.20 EGP) remain well-capitalized, with ORAS, ABUK, and TMGH providing direct USD cash-flow protection.\n\nAnalysis: Combining banking NIM leaders (COMI, ADIB) with USD exporters/regional earners (ORAS, ABUK, MFPC, TMGH) keeps your portfolio resilient against both EGP swings and rate moves.\n\nInterpretation: Portfolio health summary is illustrative from the Stockscene dataset and is not individualized advice.`,
-        `الواقعة: أبرز أسهم متابعتك في البورصة المصرية (COMI عند 84.50 جنيه، ORAS عند 316.40 جنيه، ABUK عند 61.25 جنيه، TMGH عند 58.20 جنيه) تتمتع بمراكز مالية قوية، مع تدفقات دولارية مباشرة في ORAS وABUK وTMGH.\n\nالتحليل: الجمع بين قياديات البنوك المستفيدة من الفائدة (COMI وADIB) وشركات التصدير والدخل الدولاري (ORAS وABUK وMFPC وTMGH) يمنح محفظتك توازناً قوياً ضد تقلبات الصرف والفائدة.\n\nالتفسير: ملخص صحة المحفظة توضيحي من بيانات Stockscene وليس نصيحة استثمارية فردية.`
+        `Fact: Your watched EGX leaders (${leaderPrices}) remain well-capitalized, with ORAS, ABUK, and TMGH providing direct USD cash-flow protection.\n\nAnalysis: Combining banking NIM leaders (COMI, ADIB) with USD exporters/regional earners (ORAS, ABUK, MFPC, TMGH) keeps your portfolio resilient against both EGP swings and rate moves.\n\nInterpretation: Portfolio health summary is illustrative from the Stockscene dataset and is not individualized advice.`,
+        `الواقعة: أبرز أسهم متابعتك في البورصة المصرية (${leaderPricesAr}) تتمتع بمراكز مالية قوية، مع تدفقات دولارية مباشرة في ORAS وABUK وTMGH.\n\nالتحليل: الجمع بين قياديات البنوك المستفيدة من الفائدة (COMI وADIB) وشركات التصدير والدخل الدولاري (ORAS وABUK وMFPC وTMGH) يمنح محفظتك توازناً قوياً ضد تقلبات الصرف والفائدة.\n\nالتفسير: ملخص صحة المحفظة توضيحي من بيانات Stockscene وليس نصيحة استثمارية فردية.`
       ),
       view: { kind: 'compare', tickers: ['COMI', 'ORAS'] },
     }

@@ -80,31 +80,31 @@ export const BLOG_POSTS: BlogPost[] = [
     "category": "ai",
     "author": "Stockscene Research",
     "authorAr": "فريق أبحاث Stockscene",
-    "date": "2026-11-29",
+    "date": "2026-12-10",
     "readMinutes": 3
   },
   {
-    "slug": "egx-session-briefing-2026-11-29",
+    "slug": "egx-session-briefing-2026-12-10",
     "title": "Pre-open briefing: liquidity, the pound and the stock in focus",
     "titleAr": "إحاطة ما قبل الافتتاح: السيولة والجنيه وسهم اليوم",
     "excerpt": "A positive open is expected for the EGX 30, the pound is stable around 48.55 per dollar, and record liquidity is heading to Elsewedy.",
     "excerptAr": "توقعات افتتاح إيجابي لمؤشر EGX 30، واستقرار الجنيه عند 48.55 للدولار، وسيولة قياسية تتجه لسهم السويدي.",
     "body": [
-      "Liquidity and direction: a positive open is expected for the EGX 30, driven by continued institutional buying in banks after CIB's strong earnings, with a test of resistance near 30,800 points.",
+      "Liquidity and direction: a positive open is expected for the EGX 30, driven by continued institutional buying in banks after CIB's strong earnings.",
       "Currency and rates: the pound is stable around 48.55 per dollar ahead of the new treasury bill auction. Export sectors (petrochemicals and cables) keep an attractive valuation as a direct hedge against inflation.",
       "Stock in focus: Talaat Moustafa (TMGH) is targeting returns from regional projects and Ras El-Hekma, while record liquidity is heading to Elsewedy (SWDY) alongside regional energy project expansions.",
-      "Reference readings dated 2026-11-29. Descriptive, not a recommendation."
+      "Reference readings dated 2026-12-10. Descriptive, not a recommendation."
     ],
     "bodyAr": [
-      "محور السيولة والاتجاه: توقعات افتتاح إيجابي لمؤشر EGX 30 مدفوعاً باستمرار الزخم الشرائي للمؤسسات في قطاع البنوك بعد أرباح CIB القوية، واختبار مستويات المقاومة عند 30,800 نقطة.",
+      "محور السيولة والاتجاه: توقعات افتتاح إيجابي لمؤشر EGX 30 مدفوعاً باستمرار الزخم الشرائي للمؤسسات في قطاع البنوك بعد أرباح CIB القوية.",
       "محور العملة والفائدة: استقرار سعر صرف الجنيه عند 48.55 مع ترقب عطاء أذون الخزانة الجديد؛ القطاعات التصديرية (البتروكيماويات والأسلاك) تحافظ على جاذبية التقييم كتحوط مباشر ضد التضخم.",
       "سهم اليوم تحت المجهر: سهم طلعت مصطفى (TMGH) يستهدف عوائد المشروعات الإقليمية ورأس الحكمة، وسيولة قياسية تتجه لسهم السويدي (SWDY) بالتزامن مع توسعات مشروعات الطاقة الإقليمية.",
-      "قراءات مرجعية بتاريخ 2026-11-29. وصفية وليست توصية."
+      "قراءات مرجعية بتاريخ 2026-12-10. وصفية وليست توصية."
     ],
     "category": "markets",
     "author": "Stockscene Research",
     "authorAr": "فريق أبحاث Stockscene",
-    "date": "2026-11-29",
+    "date": "2026-12-10",
     "readMinutes": 2,
     "sample": true
   },
@@ -129,7 +129,7 @@ export const BLOG_POSTS: BlogPost[] = [
     "category": "strategy",
     "author": "Stockscene Research",
     "authorAr": "فريق أبحاث Stockscene",
-    "date": "2026-11-29",
+    "date": "2026-12-10",
     "readMinutes": 2,
     "sample": true
   },

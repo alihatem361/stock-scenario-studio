@@ -22,7 +22,7 @@ export function PortfolioPage() {
   const [holdings, setHoldings] = useState<PortfolioHolding[]>(() => getPortfolioHoldings())
   const [newTicker, setNewTicker] = useState('FWRY')
   const [newShares, setNewShares] = useState('500')
-  const [newAvgCost, setNewAvgCost] = useState('6.00')
+  const [newAvgCost, setNewAvgCost] = useState('18.50')
   const [stressId, setStressId] = useState(MACRO_SCENARIOS[4].id) // Dollar surge
 
   const persist = (next: PortfolioHolding[]) => {
@@ -41,7 +41,7 @@ export function PortfolioPage() {
       ticker: newTicker,
       shares,
       averageCost,
-      purchaseDate: '2026-11-29',
+      purchaseDate: '2026-12-10',
     }
     persist([entry, ...holdings])
   }

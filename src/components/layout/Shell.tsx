@@ -14,6 +14,7 @@ import {
   Sun,
   X,
 } from 'lucide-react'
+import { INDEX_SNAPSHOT, REAL_SNAPSHOT } from '@/data/real-market-data'
 import { PRICE_AS_OF } from '@/data/market'
 import { useThemeLang } from '@/lib/theme-lang'
 
@@ -29,14 +30,32 @@ export interface TickerRibbonItem {
   ticker?: string
 }
 
+const formatTickerValue = (value: number) =>
+  value.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+
 export const TICKER_ITEMS: TickerRibbonItem[] = [
-  { key: 'EGX30', label: 'EGX 30', labelAr: 'EGX 30', value: '30,550.24', change: 1.21 },
-  { key: 'COMI', label: 'CIB (COMI)', labelAr: 'التجاري الدولي (COMI)', value: '84.50', unit: 'EGP', ticker: 'COMI' },
+  {
+    key: 'EGX30',
+    label: 'EGX 30',
+    labelAr: 'EGX 30',
+    value: formatTickerValue(INDEX_SNAPSHOT.EGX30.lastClose),
+    change: INDEX_SNAPSHOT.EGX30.changePct,
+  },
+  {
+    key: 'COMI',
+    label: 'CIB (COMI)',
+    labelAr: 'التجاري الدولي (COMI)',
+    value: formatTickerValue(REAL_SNAPSHOT.COMI.lastClose),
+    change: REAL_SNAPSHOT.COMI.changePct,
+    unit: 'EGP',
+    ticker: 'COMI',
+  },
   {
     key: 'TMGH',
     label: 'TMG Holding (TMGH)',
     labelAr: 'طلعت مصطفى (TMGH)',
-    value: '58.20',
+    value: formatTickerValue(REAL_SNAPSHOT.TMGH.lastClose),
+    change: REAL_SNAPSHOT.TMGH.changePct,
     unit: 'EGP',
     ticker: 'TMGH',
   },
@@ -44,7 +63,8 @@ export const TICKER_ITEMS: TickerRibbonItem[] = [
     key: 'ORAS',
     label: 'Orascom (ORAS)',
     labelAr: 'أوراسكوم (ORAS)',
-    value: '316.40',
+    value: formatTickerValue(REAL_SNAPSHOT.ORAS.lastClose),
+    change: REAL_SNAPSHOT.ORAS.changePct,
     unit: 'EGP',
     ticker: 'ORAS',
   },
@@ -52,7 +72,8 @@ export const TICKER_ITEMS: TickerRibbonItem[] = [
     key: 'HRHO',
     label: 'EFG Holding (HRHO)',
     labelAr: 'إي إف جي (HRHO)',
-    value: '21.80',
+    value: formatTickerValue(REAL_SNAPSHOT.HRHO.lastClose),
+    change: REAL_SNAPSHOT.HRHO.changePct,
     unit: 'EGP',
     ticker: 'HRHO',
   },
@@ -60,7 +81,8 @@ export const TICKER_ITEMS: TickerRibbonItem[] = [
     key: 'FWRY',
     label: 'Fawry (FWRY)',
     labelAr: 'فوري (FWRY)',
-    value: '6.15',
+    value: formatTickerValue(REAL_SNAPSHOT.FWRY.lastClose),
+    change: REAL_SNAPSHOT.FWRY.changePct,
     unit: 'EGP',
     ticker: 'FWRY',
   },

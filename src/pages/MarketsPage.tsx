@@ -25,25 +25,39 @@ import {
 import { UsdRadarTable } from '@/components/UsdRadarTable'
 import { getCompanyIntel } from '@/data/company-intel'
 import { getMacroProfile } from '@/data/macro-profile'
+import { INDEX_CLOSES, INDEX_SNAPSHOT } from '@/data/real-market-data'
 import { COMPANIES, SECTOR_SUMMARIES } from '@/data/market'
 import { getNewsForTicker, MARKET_NEWS } from '@/data/news'
 import { getPortfolioWeights } from '@/lib/labs-store'
 import { useThemeLang } from '@/lib/theme-lang'
 
-const REF_TIMESTAMP = new Date('2026-11-29T23:59:59+02:00').getTime()
+const REF_TIMESTAMP = new Date(`${TICKER_AS_OF}T23:59:59+02:00`).getTime()
+
+function getLatestIndexChange(closes: [string, number][]): number {
+  const latest = closes[closes.length - 1]
+  const previous = closes[closes.length - 2]
+  if (!latest || !previous) throw new Error('Index history must include at least two sessions')
+  return Math.round((latest[1] - previous[1]) * 100) / 100
+}
 
 const EGX30 = {
-  value: '30,550.24',
-  change: 365.1,
-  changePct: 1.21,
+  value: INDEX_SNAPSHOT.EGX30.lastClose.toLocaleString('en-US', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }),
+  change: getLatestIndexChange(INDEX_CLOSES.EGX30),
+  changePct: INDEX_SNAPSHOT.EGX30.changePct,
   turnoverEGPbn: 4.2,
   institutionsPct: 64,
 }
 
 const EGX70 = {
-  value: '7,820.60',
-  change: 66.5,
-  changePct: 0.85,
+  value: INDEX_SNAPSHOT.EGX70EWI.lastClose.toLocaleString('en-US', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }),
+  change: getLatestIndexChange(INDEX_CLOSES.EGX70EWI),
+  changePct: INDEX_SNAPSHOT.EGX70EWI.changePct,
   momentum: {
     en: 'Moderate upward momentum',
     ar: 'زخم صاعد معتدل',
@@ -75,7 +89,7 @@ const BRIEFING_SECTIONS = {
   en: [
     {
       title: 'Liquidity and direction',
-      text: "A positive open is expected for the EGX 30, driven by continued institutional buying in banks after CIB's strong earnings, with a test of resistance near 30,800 points.",
+      text: "A positive open is expected for the EGX 30, driven by continued institutional buying in banks after CIB's strong earnings.",
     },
     {
       title: 'Currency and rates',
@@ -89,7 +103,7 @@ const BRIEFING_SECTIONS = {
   ar: [
     {
       title: 'محور السيولة والاتجاه',
-      text: 'توقعات افتتاح إيجابي لمؤشر EGX 30 مدفوعاً باستمرار الزخم الشرائي للمؤسسات في قطاع البنوك بعد أرباح CIB القوية، واختبار مستويات المقاومة عند 30,800 نقطة.',
+      text: 'توقعات افتتاح إيجابي لمؤشر EGX 30 مدفوعاً باستمرار الزخم الشرائي للمؤسسات في قطاع البنوك بعد أرباح CIB القوية.',
     },
     {
       title: 'محور العملة والفائدة',

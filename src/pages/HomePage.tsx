@@ -30,7 +30,7 @@ const WHATSAPP_SCENARIOS = [
 
 • البنك التجاري الدولي (COMI): نتائج أعمال Q3 أظهرت نمو الأرباح 42% بدعم هوامش الفائدة.
 • أوراسكوم كونستراكشون (ORAS): إضافة عقود جديدة بمراكز البيانات والطاقة بقيمة 580 مليون دولار.
-• مؤشر EGX 30: يقترب من مستوى مقاومة 31,500 نقطة.
+• تابع مستويات EGX 30 مع تطورات الجلسة.
 
 مستعد للجلسة؟ اضغط على أي سهم لتحليله بالتفصيل.`,
     en: `Good morning Mr. Essam
@@ -39,7 +39,7 @@ Today's session summary before the EGX opens:
 
 • Commercial International Bank (COMI): Q3 results showed profit growth of 42%, supported by interest margins.
 • Orascom Construction (ORAS): added USD 580 million in US data center and renewable contracts.
-• EGX 30 index: approaching the 31,500 point resistance level.
+• Monitor EGX 30 levels as the session develops.
 
 Ready for the session? Tap any stock to analyse it in detail.`,
   },

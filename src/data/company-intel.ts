@@ -1,4 +1,5 @@
 import { COMPANIES, type Company } from './market'
+import { REAL_PERFORMANCE, REAL_PRICE_SERIES } from './real-market-data'
 
 export const STATEMENT_UNIT = 'Millions'
 export const DATASET_SOURCE =
@@ -581,7 +582,7 @@ function buildCompanyIntel(company: Company): CompanyIntel {
     }
   })
 
-  const performance: Record<PriceRangeKey, number> = {
+  const generatedPerformance: Record<PriceRangeKey, number> = {
     '1D': company.change,
     '1W': r2(company.change * 1.9 + (rand() - 0.4) * 3),
     '1M': r2(company.change * 3.1 + (rand() - 0.4) * 7),
@@ -591,6 +592,7 @@ function buildCompanyIntel(company: Company): CompanyIntel {
     '3Y': r2(company.revenueGrowth * 2.4 + (rand() - 0.35) * 25),
     '5Y': r2(company.revenueGrowth * 3.8 + (rand() - 0.3) * 38),
   }
+  const performance = { ...generatedPerformance, ...(REAL_PERFORMANCE[company.ticker] ?? {}) }
 
   const rangeCounts: Record<PriceRangeKey, number> = {
     '1D': 24,
@@ -603,7 +605,7 @@ function buildCompanyIntel(company: Company): CompanyIntel {
     '5Y': 20,
   }
 
-  const priceSeries = Object.fromEntries(
+  const generatedPriceSeries = Object.fromEntries(
     (Object.keys(performance) as PriceRangeKey[]).map((key) => {
       const len = rangeCounts[key]
       const start = company.price / (1 + performance[key] / 100)
@@ -624,6 +626,10 @@ function buildCompanyIntel(company: Company): CompanyIntel {
       ]
     })
   ) as Record<PriceRangeKey, { t: string; price: number }[]>
+  const priceSeries = {
+    ...generatedPriceSeries,
+    ...(REAL_PRICE_SERIES[company.ticker] ?? {}),
+  }
 
   const disclosures = buildDisclosures(company, rand)
 
